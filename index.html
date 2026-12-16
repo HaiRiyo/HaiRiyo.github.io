@@ -43,6 +43,7 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-inner{display:fle
   .directory-inner { grid-template-columns: 1fr; gap: 20px; }
   .app-list a { padding: 12px 2px; gap: 12px; }
 }
+.app-list .featured a{background:linear-gradient(115deg,#26212d,#1b1b20);border:1px solid #554b60;margin-bottom:8px}.app-list .featured a:hover,.app-list .featured a:focus-visible{background:#302939}.app-list .featured .app-icon{background:#393144}.actions{flex-wrap:wrap}.nav-links a{white-space:nowrap}@media(max-width:540px){.nav-links{gap:10px}.app-list .featured a{padding:14px 10px}.actions{gap:14px}.brand img{flex:none}}
 </style>
 </head>
 <body>
@@ -60,9 +61,9 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-inner{display:fle
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0m-4 4h.01"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Zum Inhalt</a>
-<header><nav class="nav wrap" aria-label="Hauptnavigation"><a class="brand" href="#" aria-label="Hairiyo Startseite"><img src="h-logo.png" alt="" width="29" height="34"><span>HAIRIYO</span></a><div class="nav-links"><a class="nav-about" href="#idee">Mein Homelab</a><a class="nav-home" href="#zuhause">Dienste</a></div></nav><div class="progress" aria-hidden="true"></div></header>
+<header><nav class="nav wrap" aria-label="Hauptnavigation"><a class="brand" href="#" aria-label="Hairiyo Startseite"><img src="h-logo.png" alt="" width="29" height="34"><span>HAIRIYO</span></a><div class="nav-links"><a class="nav-about" href="#idee">Mein Homelab</a><a href="#zuhause">Dienste</a><a class="nav-home" href="https://dashboard.hairiyo.de">Dashboard</a></div></nav><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title"><div class="wrap"><div class="eyebrow">Persönlich. Vernetzt. Hairiyo.</div><h1 id="hero-title">Dein Alltag.<br><span>Einfach verbunden.</span></h1><p class="hero-copy">Ein Ort für Technik, Ideen und das Zuhause.<br>Alles Wichtige. Einen Klick entfernt.</p><div class="actions"><a class="button" href="#zuhause">Alle 5 Dienste ansehen <svg class="link-icon" aria-hidden="true"><use href="#i-down"/></svg></a><a class="text-link" href="#idee">Mein Homelab <svg class="link-icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+<section class="hero" aria-labelledby="hero-title"><div class="wrap"><div class="eyebrow">Persönlich. Vernetzt. Hairiyo.</div><h1 id="hero-title">Dein Alltag.<br><span>Einfach verbunden.</span></h1><p class="hero-copy">Ein Ort für Technik, Ideen und das Zuhause.<br>Alles Wichtige. Einen Klick entfernt.</p><div class="actions"><a class="button" href="https://dashboard.hairiyo.de">Control Center öffnen <svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a><a class="text-link" href="#zuhause">Alle 7 Dienste <svg class="link-icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 <div class="stage"><div class="stage-orbit" aria-hidden="true"></div><div class="house-object" aria-hidden="true"><svg viewBox="0 0 230 245" fill="none"><defs><linearGradient id="house-fill" x1="30" y1="20" x2="205" y2="235" gradientUnits="userSpaceOnUse"><stop stop-color="#b3a1bd" stop-opacity=".37"/><stop offset=".55" stop-color="#544d62" stop-opacity=".3"/><stop offset="1" stop-color="#22202b" stop-opacity=".9"/></linearGradient><linearGradient id="edge" x1="20" y1="20" x2="210" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#f3deef" stop-opacity=".8"/><stop offset="1" stop-color="#a09bc6" stop-opacity=".12"/></linearGradient></defs><path d="M20 100 115 24 210 100v116a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12Z" fill="url(#house-fill)" stroke="url(#edge)" stroke-width="1.5"/><path d="m35 105 80-64 80 64v103H35Z" stroke="#d2bbdc" stroke-opacity=".15"/><rect x="86" y="140" width="58" height="88" rx="10" fill="#111016" fill-opacity=".6" stroke="#cfb8d9" stroke-opacity=".25"/><circle cx="130" cy="185" r="2" fill="#dec9e7"/><rect x="99" y="85" width="32" height="32" rx="8" fill="#d5c0df" fill-opacity=".08" stroke="#d5c0df" stroke-opacity=".4"/><path d="M115 86v30m-15-15h30" stroke="#d5c0df" stroke-opacity=".3"/></svg></div>
 <a class="floating-link f-ha" href="https://home.hairiyo.de" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span><strong>Home Assistant</strong><small>Dein Zuhause im Blick</small></span><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a>
 <a class="floating-link f-ad" href="https://adguard.hairiyo.de" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>AdGuard</strong><small>Dein Netzwerk</small></span><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -71,9 +72,11 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-inner{display:fle
 <section id="zuhause" aria-labelledby="home-title" class="directory">
   <div class="wrap directory-inner">
     <div><h2 id="home-title">Meine Dienste</h2>
-      <p id="verbindung">Öffne einen Dienst und melde dich über Cloudflare Access an.</p>
+      <p id="verbindung">Verwalte deine Infrastruktur im Control Center oder öffne einen Dienst direkt.</p>
     </div>
     <ul class="app-list">
+      <li class="featured"><a href="https://dashboard.hairiyo.de" style="--tint:#d3c4e5"><svg class="icon app-icon" aria-hidden="true"><use href="#i-server"/></svg><div><h3>HaiRiyo Control Center</h3><p>Systemübersicht, Ressourcen, Backups und verfügbare Updates</p></div><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+      <li><a href="https://update.hairiyo.de" style="--tint:#e1c49b"><svg class="icon app-icon" aria-hidden="true"><use href="#i-pulse"/></svg><div><h3>Update Center</h3><p>Updates prüfen und installieren – über Semaphore</p></div><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
       <li><a href="https://home.hairiyo.de" target="_blank" rel="noopener noreferrer" style="--tint:#d3c4e5">
         <svg class="icon app-icon" aria-hidden="true"><use href="#i-home"/></svg><div><h3>Home Assistant</h3><p>Geräte, Räume und Automationen steuern</p></div><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg>
       </a></li>
@@ -94,7 +97,7 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-inner{display:fle
 </section>
 <section class="about wrap" id="idee" aria-labelledby="about-title">
   <h2 id="about-title">Mein Homelab</h2>
-  <p>Auf meinem Dell OptiPlex laufen mein Smart Home, mein Netzwerkfilter und die Überwachung meiner Dienste.</p>
+  <p>Auf meinem Dell OptiPlex laufen mein Smart Home, mein Netzwerkfilter, die Überwachung meiner Dienste und die zentrale Update-Verwaltung. Die Systemdaten bleiben im separaten, geschützten Control Center.</p>
 </section>
 </main><footer><div class="wrap footer-inner"><span class="footer-brand">HAIRIYO</span><span>© 2026 Hairiyo</span><div class="footer-links"><a href="https://github.com/HaiRiyo/HaiRiyo.github.io" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a><a href="#">Nach oben <svg class="link-icon" aria-hidden="true"><use href="#i-up"/></svg></a></div></div></footer>
 <script>
