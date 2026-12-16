@@ -13,6 +13,19 @@
 @media(max-width:950px){.hero .wrap{grid-template-columns:1fr;padding:48px 0 24px;text-align:center}.hero-copy{margin:auto}.actions{justify-content:center}.stage{width:min(100%,540px);margin:auto;height:350px}.stage-orbit{width:290px}.house-object{width:155px}.app-list{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
 @media(max-width:600px){.nav-about,.footer-brand,.floating-link small{display:none}.nav-links,.brand{gap:10px;font-size:12px}.nav-home{padding:8px 10px}.brand img{width:21px}.nav{height:60px}.actions{gap:14px;font-size:13px}.button{padding:12px}.hero-copy{font-size:16px}.stage{height:280px}.house-object{width:118px}.stage-orbit{width:215px}.floating-link{font-size:12px;padding:10px;gap:7px}.floating-link .icon{width:18px;height:18px}.f-ad{top:59%}.tools{align-items:stretch;flex-direction:column}input{width:100%}.directory,.about{padding:30px 0}.app-list a{padding:16px 13px;gap:12px}.app-icon{padding:9px;width:21px;height:21px}.app-list p{font-size:13px}.footer-inner{flex-wrap:wrap}h1{font-size:clamp(38px,11vw,57px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+@keyframes drift{50%{translate:0 -6px}}
+@keyframes shimmer{0%,100%{opacity:.5}50%{opacity:1}}
+.hero .wrap>div:first-child>*{animation:rise .65s cubic-bezier(.22,1,.36,1) backwards}
+.hero h1{animation-delay:.08s!important}.hero-copy{animation-delay:.16s!important}.actions{animation-delay:.24s!important}
+.stage{animation:rise .9s ease backwards}.stage-orbit{animation:shimmer 7s ease-in-out 2}
+.floating-link{animation:drift 5s ease-in-out 2}.f-ad{animation-delay:-2s}.f-up{animation-delay:-3s}
+.app-list a,.button,.link-icon{transition:transform .24s ease,background .24s,border-color .24s}
+.app-list a:hover,.button:hover{transform:translateY(-3px)}a:hover .link-icon{transform:translate(2px,-2px)}
+.app-list li:not([hidden]){animation:rise .45s ease backwards}
+@supports(animation-timeline:view()){.app-list li:not([hidden]),.about{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}
+}
 </style>
 </head>
 <body>
