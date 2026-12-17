@@ -52,25 +52,14 @@ input{font-size:16px}
 .stage-orbit:before{animation:orbit 16s linear infinite;border-top-color:#dacbff95}
 @keyframes orbit{to{transform:rotate(360deg)}}
 }
-.stage .f-ha,.stage .f-up{left:1%}
-.stage .f-pve,.stage .f-dns{right:1%}
-.stage .f-pve,.stage .f-ha{top:5%}
-.stage .f-dns,.stage .f-up{top:auto;bottom:5%}
-.f-pve .icon{color:#ffc991}
-.f-pve{animation-delay:-1s}
-.house-object{position:relative}@media(min-width:1150px){
-.stage .f-ha{left:2%;top:12%}
-.stage .f-pve{right:6%;top:3%}
-.stage .f-up{left:7%;bottom:3%}
-.stage .f-dns{right:1%;bottom:15%}
-}
-@media(max-width:600px){
-.stage .f-ha,.stage .f-up{left:0}
-.stage .f-dns,.stage .f-pve{right:0}
-.stage .f-pve,.stage .f-ha{top:2%}
-.stage .f-dns,.stage .f-up{bottom:2%}
-.floating-link{min-height:44px}
-}
+.house-object{position:relative}
+.stage .f-dns{top:43%;right:0}
+.stage .f-up{bottom:4%}
+.spark{position:absolute;width:5px;height:5px;left:50%;top:50%;border-radius:50%;pointer-events:none;opacity:0;background:white;box-shadow:0 0 5px currentColor,0 0 12px 3px currentColor}
+@media(max-width:1150px){.stage .f-dns{top:65%}}
+@media(max-width:600px){.floating-link{min-height:44px}.stage .f-dns{top:69%}.stage .f-up{bottom:1%}}
+@media(max-width:365px){.stage .f-dns{top:67%}}
+.nav-links a[aria-current]{color:white;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}
 @media(max-width:370px){.floating-link{padding:7px;gap:4px;font-size:11px}}
 </style>
 </head>
@@ -89,7 +78,7 @@ input{font-size:16px}
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0m-4 4h.01"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Zum Inhalt</a>
-<header><nav class="nav wrap" aria-label="Hauptnavigation"><a class="brand" href="#" aria-label="Hairiyo Startseite"><img src="h-logo.png" alt="" width="29" height="34"><span>HAIRIYO</span></a><div class="nav-links"><a class="nav-about" href="#idee">Mein Homelab</a><a href="#zuhause">Dienste</a><a class="nav-home" href="https://dashboard.hairiyo.de">Control Center</a></div></nav><div class="progress" aria-hidden="true"></div></header>
+<header><nav class="nav wrap" aria-label="Hauptnavigation"><a class="brand" href="#" aria-label="Hairiyo Startseite"><img src="h-logo.png" alt="" width="29" height="34"><span>HAIRIYO</span></a><div class="nav-links"><a href="#zuhause">Dienste</a><a class="nav-about" href="#idee">Mein Homelab</a><a class="nav-home" href="https://dashboard.hairiyo.de">Control Center</a></div></nav><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap"><div><div class="eyebrow">Smart Home &amp; Server</div><h1 id="hero-title">Mein Zuhause.<br><span>Vernetzt.</span></h1><p class="hero-copy">Licht steuern, Backups prüfen, Server verwalten. Hier finde ich alle meine Dienste.</p><div class="actions"><a class="button" href="https://dashboard.hairiyo.de">Control Center öffnen <svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a><a class="text-link" href="#zuhause">Alle 7 Dienste <svg class="link-icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 </div><div class="stage"><div class="stage-orbit" aria-hidden="true"></div><div class="house-object" aria-hidden="true"><svg viewBox="0 0 300 300" fill="none" stroke-linejoin="round" aria-hidden="true">
@@ -121,7 +110,6 @@ input{font-size:16px}
 </g></svg>
 </div>
 <a class="floating-link f-ha" href="https://home.hairiyo.de" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span><strong>Home Assistant</strong><small>Smart Home</small></span><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-<a class="floating-link f-pve" href="https://pve.hairiyo.de" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><span><strong>Proxmox VE</strong><small>Server</small></span><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a>
 <a class="floating-link f-dns" href="https://adguard.hairiyo.de" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>AdGuard</strong><small>DNS-Filter</small></span><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a>
 <a class="floating-link f-up" href="https://status.hairiyo.de" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg><span><strong>Uptime Kuma</strong><small>Verfügbarkeit</small></span><svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
 </div></section>
@@ -185,6 +173,26 @@ input{font-size:16px}
   window.addEventListener('scroll', () => {if(!scheduled){scheduled=true;requestAnimationFrame(updateProgress);}}, {passive:true});
   window.addEventListener('resize',updateProgress); updateProgress();
   const stage = document.querySelector('.stage'), house = document.querySelector('.house-object');
+  const spark=document.createElement('span');
+  spark.className='spark';spark.setAttribute('aria-hidden','true');stage.insertBefore(spark,house);
+  const links=[...stage.querySelectorAll('.floating-link')];
+  let step=0;
+  function pulse(){
+    if(reduced.matches||document.hidden||!stage.animate)return;
+    const link=links[step++%links.length];
+    const x=link.offsetLeft+(link.offsetLeft<stage.clientWidth/2?link.offsetWidth-5:5)-stage.clientWidth/2;
+    const y=link.offsetTop+link.offsetHeight/2-stage.clientHeight/2;
+    spark.style.color=getComputedStyle(link.querySelector('.icon')).color;
+    spark.animate([{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.36},{opacity:1,offset:.92},{opacity:0,transform:'translate('+x+'px,'+y+'px)'}],{duration:1760,easing:'ease-in-out'});
+  }
+  pulse();setInterval(pulse,2350);
+  reduced.addEventListener('change',()=>spark.getAnimations().forEach(a=>a.cancel()));
+  function section(){
+    const atEnd=scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+    const id=atEnd?'#idee':document.querySelector('#zuhause').getBoundingClientRect().top<=innerHeight*.45?'#zuhause':'';
+    document.querySelectorAll('.nav-links a').forEach(a=>{if(a.hash===id&&id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  }
+  addEventListener('scroll',section,{passive:true});addEventListener('resize',section);section();
   stage.addEventListener('pointermove',event=>{
     if(reduced.matches || event.pointerType !== 'mouse')return;
     const rect=stage.getBoundingClientRect();
