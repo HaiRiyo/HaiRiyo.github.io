@@ -58,11 +58,11 @@ input{font-size:16px}
 .stage .f-dns,.stage .f-up{top:auto;bottom:5%}
 .f-pve .icon{color:#ffc991}
 .f-pve{animation-delay:-1s}
-.house-object{position:relative}.wires{position:absolute;width:100%;height:100%;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.wires use{display:none}}
-@media(prefers-reduced-motion:no-preference){
-.wires use{stroke-dasharray:1 99;stroke-linecap:round;stroke-width:3;animation:signal 4s linear infinite}
-@keyframes signal{to{stroke-dashoffset:-100}}
+.house-object{position:relative}@media(min-width:1150px){
+.stage .f-ha{left:2%;top:12%}
+.stage .f-pve{right:6%;top:3%}
+.stage .f-up{left:7%;bottom:3%}
+.stage .f-dns{right:1%;bottom:15%}
 }
 @media(max-width:600px){
 .stage .f-ha,.stage .f-up{left:0}
@@ -92,7 +92,7 @@ input{font-size:16px}
 <header><nav class="nav wrap" aria-label="Hauptnavigation"><a class="brand" href="#" aria-label="Hairiyo Startseite"><img src="h-logo.png" alt="" width="29" height="34"><span>HAIRIYO</span></a><div class="nav-links"><a class="nav-about" href="#idee">Mein Homelab</a><a href="#zuhause">Dienste</a><a class="nav-home" href="https://dashboard.hairiyo.de">Control Center</a></div></nav><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap"><div><div class="eyebrow">Smart Home &amp; Server</div><h1 id="hero-title">Mein Zuhause.<br><span>Vernetzt.</span></h1><p class="hero-copy">Licht steuern, Backups prüfen, Server verwalten. Hier finde ich alle meine Dienste.</p><div class="actions"><a class="button" href="https://dashboard.hairiyo.de">Control Center öffnen <svg class="link-icon" aria-hidden="true"><use href="#i-external"/></svg></a><a class="text-link" href="#zuhause">Alle 7 Dienste <svg class="link-icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
-</div><div class="stage"><div class="stage-orbit" aria-hidden="true"></div><svg class="wires" viewBox="0 0 500 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><path id="wire0" d="M100 50V109Q100 128 119 128H159L250 200" pathLength="100" stroke="#bca8ff66"/><use href="#wire0" style="animation-delay:-0s" stroke="#dfcfff"/><path id="wire1" d="M405 50V109Q405 128 386 128H341L250 200" pathLength="100" stroke="#bca8ff66"/><use href="#wire1" style="animation-delay:-1s" stroke="#ffca96"/><path id="wire2" d="M100 350V301Q100 282 119 282H159L250 200" pathLength="100" stroke="#bca8ff66"/><use href="#wire2" style="animation-delay:-2s" stroke="#a7d1ff"/><path id="wire3" d="M405 350V301Q405 282 386 282H341L250 200" pathLength="100" stroke="#bca8ff66"/><use href="#wire3" style="animation-delay:-3s" stroke="#89ebce"/></svg><div class="house-object" aria-hidden="true"><svg viewBox="0 0 300 300" fill="none" stroke-linejoin="round" aria-hidden="true">
+</div><div class="stage"><div class="stage-orbit" aria-hidden="true"></div><div class="house-object" aria-hidden="true"><svg viewBox="0 0 300 300" fill="none" stroke-linejoin="round" aria-hidden="true">
 <defs>
 <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#ede7ff"/><stop offset=".5" stop-color="#a290f1"/><stop offset="1" stop-color="#554097"/></linearGradient>
 <linearGradient id="wall" x2=".5" y2="1"><stop stop-color="#a48ae4"/><stop offset="1" stop-color="#413075"/></linearGradient>
